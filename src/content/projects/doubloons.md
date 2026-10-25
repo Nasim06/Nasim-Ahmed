@@ -12,8 +12,8 @@ outcomes:
     label: 'lines of C# in under a month'
   - value: '8/10'
     label: 'independent review gate for every 3D model'
-cover: ../../assets/projects/doubloons/fleet-battle.png
-coverAlt: "Gameplay screenshot: the player's small pirate ship faces a dense formation of about forty red navy ships on bright turquoise water, with explosions, a trail of gold coins and a palm-tree island in the distance."
+cover: ../../assets/projects/doubloons/island-skirmish.png
+coverAlt: "Gameplay screenshot: the player's blue-trimmed pirate ship is surrounded by four red navy ships beside a rocky palm-tree island, with gold doubloons and a treasure chest floating on turquoise water."
 order: 3
 desktop:
   icon: folder-game
