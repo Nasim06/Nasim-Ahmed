@@ -60,12 +60,10 @@ and a wake that follows the surface._
   than take the builder's word for it. Nothing passed below 8, and the rubric explicitly banned
   raising a score just to end the loop.
 
-![The Kraken model at its first revision: a smooth, featureless red head with oversized eyes and stiff tentacles, rising beside a flat green cliff.](../../assets/projects/doubloons/kraken-r01.png)
-
 ![The Kraken model at revision five: a faceted, hand-painted head and curling tentacles with rows of suckers, rising from the sea between islands and small ships.](../../assets/projects/doubloons/kraken-r05.png)
 
-_The Kraken at its first revision (top) and at revision five, which the reviewer passed at 8/10
-after scoring earlier versions 6 and 7._
+_The Kraken at revision five, which the independent reviewer passed at 8/10 after scoring earlier
+versions 6 and 7._
 
 ## Trade-offs
 
