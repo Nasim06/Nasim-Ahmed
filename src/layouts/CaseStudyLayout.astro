@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Project } from '@/lib/content';
 
@@ -10,7 +11,8 @@ interface Props {
 }
 
 const { project, headings, next } = Astro.props;
-const { title, summary, context, role, year, stack, outcomes, links } = project.data;
+const { title, summary, context, role, year, stack, outcomes, links, cover, coverAlt } =
+  project.data;
 const sections = headings.filter((h) => h.depth === 2);
 
 const meta = [
@@ -64,6 +66,18 @@ const meta = [
             </li>
           )}
         </ul>
+      )}
+
+      {cover && (
+        <Image
+          src={cover}
+          alt={coverAlt ?? ''}
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 72rem) 72rem, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="mt-12 h-auto w-full rounded-sm"
+        />
       )}
     </header>
 
@@ -188,6 +202,12 @@ const meta = [
 
   .case-study :global(a) {
     text-underline-offset: 0.2em;
+  }
+
+  .case-study :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: 0.125rem;
   }
 
   .case-study :global(pre) {
