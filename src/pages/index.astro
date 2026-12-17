@@ -1,4 +1,5 @@
 ---
+import AIWorkflow from '@/components/AIWorkflow.astro';
 import About from '@/components/About.astro';
 import ExperienceList from '@/components/ExperienceList.astro';
 import Hero from '@/components/Hero.astro';
@@ -25,8 +26,10 @@ const certifications = await getCertifications();
     </div>
   </section>
 
+  <AIWorkflow />
+
   <section aria-labelledby="experience" class="container-page mt-24 scroll-mt-4 sm:mt-32">
-    <SectionHeading id="experience" index="02" title="Experience" />
+    <SectionHeading id="experience" index="03" title="Experience" />
     <ExperienceList entries={work} />
 
     {education.length > 0 && (
@@ -38,7 +41,7 @@ const certifications = await getCertifications();
   </section>
 
   <section aria-labelledby="about" class="container-page mt-24 scroll-mt-4 sm:mt-32">
-    <SectionHeading id="about" index="03" title="About" />
+    <SectionHeading id="about" index="04" title="About" />
     <About certifications={certifications} />
   </section>
 </BaseLayout>

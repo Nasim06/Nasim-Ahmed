@@ -5,7 +5,7 @@ export const site = {
   name: 'Nasim Ahmed',
   role: 'Full-stack Software Engineer',
   pitch:
-    'Full-stack engineer with four years building SaaS — currently case management for the UK public sector.',
+    'I build case management software for the UK public sector and design AI workflows for my own projects.',
   description:
     'Nasim Ahmed — full-stack software engineer (TypeScript, Node.js, Java, PostgreSQL). Selected work, case studies and experience.',
   location: '[PLACEHOLDER] City, UK',
@@ -37,6 +37,7 @@ export const site = {
       group: 'Frameworks & testing',
       items: ['Node.js', 'React', 'Django', 'JSP', 'Vitest', 'Jest'],
     },
+    { group: 'AI tools & integration', items: ['Claude', 'ChatGPT', 'Codex CLI', 'MCP'] },
     { group: 'Data & tooling', items: ['PostgreSQL', 'MySQL', 'Linux', 'Jenkins', 'Git', 'SVN'] },
   ],
 } as const;

@@ -7,12 +7,13 @@ const base = isHome ? '' : '/';
 
 const nav = [
   { href: `${base}#work`, label: 'Work' },
+  { href: `${base}#ai`, label: 'AI workflow' },
   { href: `${base}#experience`, label: 'Experience' },
   { href: `${base}#contact`, label: 'Contact' },
 ];
 ---
 
-<header class="container-page flex items-center justify-between gap-4 py-5">
+<header class="container-page flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between py-5">
   <a
     href="/"
     class="accent-dot font-display text-lg font-bold tracking-tight hover:text-accent"
@@ -21,12 +22,12 @@ const nav = [
     {site.name}
   </a>
   <nav aria-label="Primary">
-    <ul class="flex gap-1 sm:gap-2">
+    <ul class="flex flex-wrap sm:gap-2">
       {nav.map((item) => (
         <li>
           <a
             href={item.href}
-            class="label inline-flex min-h-11 items-center px-2 hover:text-accent sm:px-3"
+            class="label inline-flex min-h-11 items-center px-1.5 hover:text-accent sm:px-3"
           >
             {item.label}
           </a>

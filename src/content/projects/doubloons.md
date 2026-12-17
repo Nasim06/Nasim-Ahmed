@@ -1,6 +1,6 @@
 ---
-title: Directing an AI agent to build a 3D game
-summary: A documentation-driven workflow that let an AI coding agent build a Unity naval roguelite, playable in three days and about 28,000 lines of C# in under a month.
+title: Doubloons — building a naval roguelite with AI
+summary: I built a playable Unity prototype in three days with Codex, then used a second agent to review 3D models as the game grew.
 context: Personal project
 role: Solo developer and workflow designer
 year: '2026'
@@ -8,8 +8,8 @@ stack: ['Unity 6', 'C#', 'Codex CLI', 'MCP', 'Blender', 'Python']
 outcomes:
   - value: '3 days'
     label: 'to a playable combat prototype'
-  - value: '28k'
-    label: 'lines of C# in under a month'
+  - value: '120'
+    label: 'ships on screen at once'
   - value: '8/10'
     label: 'independent review gate for every 3D model'
 cover: ../../assets/projects/doubloons/island-skirmish.png
@@ -77,7 +77,6 @@ versions 6 and 7._
   "fixing" things that weren't broken.
 - **Budget versus thoroughness.** On a usage-capped plan, every file read counts. Indexed docs and
   cheapest-first validation were as much about staying within limits as about quality.
-  [PLACEHOLDER] Did you hit the plan's limits, and how did you adapt?
 
 ## Result
 
@@ -94,5 +93,3 @@ _The level-up screen: three offers per level, with rerolls and one ban per run._
 I didn't finish or release the game; I stopped while rethinking its format. The bigger takeaway was
 the workflow. Clear written context, small scoped tasks and independent verification are what turn
 an AI agent from a fast typist into something you can trust with a real project.
-
-[PLACEHOLDER] Link a gameplay video here once it's recorded.

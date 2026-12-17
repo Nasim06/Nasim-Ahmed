@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import kraken from '@/assets/projects/doubloons/kraken-r05.png';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section aria-labelledby="ai" class="container-page mt-24 sm:mt-32">
+  <SectionHeading id="ai" index="02" title="How I work with AI" />
+  <div class="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
+    <div>
+      <p class="text-xl leading-snug sm:text-2xl">
+        I use Claude and ChatGPT in my own projects. Before I hand a task to an agent, I decide how
+        to check its work.
+      </p>
+      <dl class="mt-8 space-y-5">
+        <div>
+          <dt class="font-bold">Give each task a clear finish line</dt>
+          <dd class="text-ink-muted">
+            For Doubloons, I wrote a one-page guide that pointed Codex to the relevant design
+            decisions and tests. Each task had acceptance criteria, so a fresh session could pick up
+            where the last one stopped.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-bold">Check the work inside the tools</dt>
+          <dd class="text-ink-muted">
+            I connected Codex to Unity and Blender through MCP. I had it run quick compile checks
+            first, then test in the editor and save screenshots for review.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-bold">Decide what needs a human</dt>
+          <dd class="text-ink-muted">
+            An agent could check that a ship turned when I pressed a key. I playtested the game to
+            judge whether the turn felt right and how much momentum the ship should carry.
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <figure>
+      <Image
+        src={kraken}
+        alt="The Kraken rising between islands and ships in Doubloons"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 510px, 100vw"
+        class="w-full"
+      />
+      <figcaption class="mt-4">
+        <p class="label text-accent">Doubloons · Kraken · Revision 05</p>
+        <p class="mt-2">
+          I gave a second agent a written rubric and asked it to score the renders. Earlier versions
+          scored 6 and 7 out of 10. The fifth revision met my 8/10 threshold.
+        </p>
+        <a href="/work/doubloons" class="mt-4 inline-block font-semibold text-accent underline">
+          Read the Doubloons case study →
+        </a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
