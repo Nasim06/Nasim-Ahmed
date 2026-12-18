@@ -34,8 +34,7 @@ e2e/a11y.spec.ts          axe + keyboard + overflow + reduced-motion tests
 
 Search the repo for `[PLACEHOLDER]` to find everything still to write.
 
-- **Case studies** (`src/content/projects/*.md`) must use exactly four `##` sections, in order:
-  `Problem`, `Approach`, `Trade-offs`, `Result`. The build fails if one drifts.
+- Write each case study in `src/content/projects/*.md`. Headings are optional. Three or more `##` headings generate a contents list.
 - `order` controls homepage position; `featured: false` hides from the homepage; `draft: true`
   hides from production builds.
 - Dates are `'YYYY'` or `'YYYY-MM'` (quoted).

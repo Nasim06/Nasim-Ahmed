@@ -6,7 +6,7 @@ const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 async function getRoutes(page: Page): Promise<string[]> {
   await page.goto('/');
   const caseStudies = await page
-    .locator('section[aria-labelledby="work"] a[href^="/work/"]')
+    .locator('main a[href^="/work/"]')
     .evaluateAll((links) => links.map((a) => a.getAttribute('href') as string));
   return ['/', ...new Set(caseStudies), '/404'];
 }
@@ -79,11 +79,24 @@ test.describe('keyboard navigation', () => {
 });
 
 test.describe('case study structure', () => {
-  test('follows problem → approach → trade-offs → result', async ({ page }) => {
-    const [, firstCaseStudy] = await getRoutes(page);
-    await page.goto(firstCaseStudy);
-    const sections = await page.locator('.case-study h2').allTextContents();
-    expect(sections.map((s) => s.trim())).toEqual(['Problem', 'Approach', 'Trade-offs', 'Result']);
+  test('article navigation reflects the headings in each story', async ({ page }) => {
+    const routes = await getRoutes(page);
+    for (const route of routes.filter((path) => path.startsWith('/work/'))) {
+      await page.goto(route);
+      const body = page.locator('.case-study');
+      await expect(body.locator('p').first()).toBeVisible();
+      const ids = await body
+        .locator('h2')
+        .evaluateAll((nodes) => nodes.map((node) => '#' + node.id));
+      const toc = page.locator('nav[aria-labelledby="toc-title"]');
+      await expect(toc).toHaveCount(ids.length >= 3 ? 1 : 0);
+      if (ids.length >= 3) {
+        const links = await toc
+          .locator('a')
+          .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
+        expect(links).toEqual(ids);
+      }
+    }
   });
 });
 

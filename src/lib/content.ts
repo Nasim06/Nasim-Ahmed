@@ -44,6 +44,3 @@ export function formatPartialDate(value: string): string {
 export function formatRange(start: string, end?: string): string {
   return `${formatPartialDate(start)} – ${end ? formatPartialDate(end) : 'Present'}`;
 }
-
-/** The four sections every case study must have, in order. */
-export const CASE_STUDY_SECTIONS = ['Problem', 'Approach', 'Trade-offs', 'Result'] as const;

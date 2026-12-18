@@ -15,6 +15,9 @@ const { title, summary, context, role, year, stack, outcomes, links, cover, cove
   project.data;
 const sections = headings.filter((h) => h.depth === 2);
 
+const showContents = sections.length >= 3;
+const hasSidebar = showContents || outcomes.length > 0;
+
 const meta = [
   { label: 'Role', value: role },
   { label: 'Context', value: context },
@@ -82,48 +85,57 @@ const meta = [
     </header>
 
     <div class="container-page grid grid-cols-1 gap-12 lg:grid-cols-12">
-      <aside class="lg:col-span-3" aria-label="Case study">
-        <div class="lg:sticky lg:top-8">
-          <nav aria-labelledby="toc-title" class="border-t border-rule pt-4">
-            <h2 id="toc-title" class="label text-ink-muted">
-              On this page
-            </h2>
-            <ol class="mt-3 space-y-1">
-              {sections.map((section, i) => (
-                <li>
-                  <a
-                    href={`#${section.slug}`}
-                    class="group flex min-h-10 items-center gap-3 hover:text-accent"
-                  >
-                    <span class="label text-ink-muted group-hover:text-accent">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    {section.text}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+      {hasSidebar && (
+        <aside class="lg:col-span-3" aria-label="Case study">
+          <div class="lg:sticky lg:top-8">
+            {showContents && (
+              <nav aria-labelledby="toc-title" class="border-t border-rule pt-4">
+                <h2 id="toc-title" class="label text-ink-muted">
+                  On this page
+                </h2>
+                <ol class="mt-3 space-y-1">
+                  {sections.map((section) => (
+                    <li>
+                      <a
+                        href={`#${section.slug}`}
+                        class="group flex min-h-10 items-center gap-3 hover:text-accent"
+                      >
+                        {section.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
 
-          {outcomes.length > 0 && (
-            <section aria-labelledby="outcomes-title" class="mt-10 border-t border-rule pt-4">
-              <h2 id="outcomes-title" class="label text-ink-muted">
-                Outcomes
-              </h2>
-              <dl class="mt-4 space-y-5">
-                {outcomes.map((o) => (
-                  <div class="flex flex-col-reverse">
-                    <dt class="label text-ink-muted">{o.label}</dt>
-                    <dd class="font-display text-4xl font-bold text-accent">{o.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          )}
-        </div>
-      </aside>
+            {outcomes.length > 0 && (
+              <section
+                aria-labelledby="outcomes-title"
+                class:list={['border-t border-rule pt-4', showContents && 'mt-10']}
+              >
+                <h2 id="outcomes-title" class="label text-ink-muted">
+                  Outcomes
+                </h2>
+                <dl class="mt-4 space-y-5">
+                  {outcomes.map((o) => (
+                    <div class="flex flex-col-reverse">
+                      <dt class="label text-ink-muted">{o.label}</dt>
+                      <dd class="font-display text-4xl font-bold text-accent">{o.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+          </div>
+        </aside>
+      )}
 
-      <div class="case-study prose min-w-0 max-w-none prose-lg lg:col-span-8 lg:col-start-5">
+      <div
+        class:list={[
+          'case-study prose min-w-0 max-w-none prose-lg lg:col-span-8',
+          hasSidebar ? 'lg:col-start-5' : 'lg:col-start-3',
+        ]}
+      >
         <slot />
       </div>
     </div>
@@ -155,6 +167,7 @@ const meta = [
   .case-study {
     --tw-prose-body: var(--color-ink);
     --tw-prose-headings: var(--color-ink);
+    --tw-prose-captions: var(--color-ink-muted);
     --tw-prose-lead: var(--color-ink-muted);
     --tw-prose-links: var(--color-accent);
     --tw-prose-bold: var(--color-ink);
@@ -168,36 +181,16 @@ const meta = [
     --tw-prose-pre-bg: var(--color-ink);
     --tw-prose-th-borders: var(--color-ink);
     --tw-prose-td-borders: var(--color-rule);
-    counter-reset: section;
   }
 
-  /* Numbered editorial section headings: "01 Problem", "02 Approach", ... */
   .case-study :global(h2) {
-    counter-increment: section;
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
-    line-height: 1.05;
-    margin-top: 4rem;
-    padding-top: 1rem;
-    border-top: 2px solid var(--color-ink);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    font-size: clamp(1.65rem, 1.2rem + 1.3vw, 2.15rem);
+    line-height: 1.14;
+    margin: 2.25em 0 0.6em;
     scroll-margin-top: 1.5rem;
-  }
-
-  .case-study :global(h2:first-child) {
-    margin-top: 0;
-  }
-
-  .case-study :global(h2::before) {
-    content: counter(section, decimal-leading-zero);
-    display: block;
-    margin-bottom: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    color: var(--color-accent);
   }
 
   .case-study :global(a) {

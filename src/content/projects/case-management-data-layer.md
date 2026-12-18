@@ -1,6 +1,6 @@
 ---
-title: Cutting test time and bringing automated tests to a legacy platform
-summary: At Goss Interactive, I led the move from Jest to Vitest on our new case management platform and used AI to help introduce automated testing across 600+ legacy endpoints.
+title: "From ten minutes to 80 seconds"
+summary: "I led the move from Jest to Vitest at Goss Interactive. On our older platform, I had a different challenge. More than 600 API endpoints had no automated tests at all."
 context: Goss Interactive
 role: Software Engineer
 year: '2026'
@@ -15,38 +15,37 @@ desktop:
   icon: folder-gov
 ---
 
-## Problem
+At Goss, we’re rebuilding the case management software UK councils use to handle
+residents’ requests. I work on the TypeScript data layer and APIs behind cases,
+tasks and attachments. We use Zod to validate requests and Knex to work with both
+PostgreSQL and SQL Server.
 
-At Goss Interactive, we’re rebuilding the software UK councils use to manage residents’ requests.
-Councils still rely on the existing product, so we need to keep making changes to both versions.
+On the new platform, a full test run took about as long as a coffee break. Ten
+minutes feels particularly long when you’ve just made a small change and want
+to know whether it’s safe to move on.
 
-Each version had a different testing problem. On the new platform, running the full suite
-took about ten minutes. On the existing product, more than 600 endpoints had no automated tests.
+## Making the suite quicker to run
 
-## Approach
+I took ownership of moving the suite from Jest to Vitest. Both frameworks supported
+the familiar shape of our tests. The differences showed up in the details, especially
+when a test needed to stand in for an imported module or control the passage of time
+with a fake clock.
 
-On the new platform, I work on the TypeScript data layer and APIs for cases, tasks and
-attachments. I use Knex to work across PostgreSQL and SQL Server, and Zod to validate
-requests. As the test suite grew, I took ownership of migrating it from Jest to Vitest.
+Once we’d adapted the mocks and timers and moved the suite across, a full run took
+**about 80 seconds**. That gave us back nearly nine minutes each time we ran it.
 
-On the existing product, I own several endpoints and built an interface that calls them
-using AJAX. The opportunity to use AI to draft tests was what prompted me to tackle
-automated testing across the wider set of endpoints. I led that effort.
+## Starting from zero on the older platform
 
-## Trade-offs
+I was also building an interface that called endpoints on the existing product.
+That put me on both sides of the API. I owned several of the endpoints and wrote
+the JavaScript that used them.
 
-For the new platform, switching frameworks meant adapting existing tests, including how
-they mocked dependencies and controlled timers. That was a one-off cost we could weigh
-against the time saved on every full run.
+The prospect of using AI to draft tests made me think we could tackle the whole
+set. I led the effort to introduce automated testing across more than 600 endpoints.
+The suite grew to roughly **14,000 tests**, and the work uncovered bugs that had
+previously gone unnoticed.
 
-For the legacy product, the harder question was what each test should expect. An AI tool
-can draft a test that accurately describes existing behaviour even when that behaviour
-is a bug. That’s a limitation of using the implementation itself as the specification.
-
-## Result
-
-The new platform’s full suite went from **about 10 minutes to 80 seconds**. That saves
-roughly 8 minutes and 40 seconds each time a developer runs the whole suite.
-
-The separate legacy suite grew to **around 14,000 automated tests across more than 600
-endpoints**. The work also brought previously unnoticed bugs to light.
+That last part matters to me. If you give a model an implementation and ask it
+to write a test, it can faithfully reproduce a bug as the expected result. The
+question I care about when reading that test is what the caller should have been
+able to rely on in the first place.

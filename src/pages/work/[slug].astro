@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
-import { CASE_STUDY_SECTIONS, getProjects, type Project } from '@/lib/content';
+import { getProjects, type Project } from '@/lib/content';
 
 export const getStaticPaths = (async () => {
   const projects = await getProjects();
@@ -19,15 +19,6 @@ interface Props {
 
 const { project, next } = Astro.props;
 const { Content, headings } = await render(project);
-
-// Every case study follows the same narrative. Fail the build loudly if one drifts.
-const sectionTitles = headings.filter((h) => h.depth === 2).map((h) => h.text);
-if (sectionTitles.join('|') !== CASE_STUDY_SECTIONS.join('|')) {
-  throw new Error(
-    `Case study "${project.id}" must have exactly these "##" sections, in order: ` +
-      `${CASE_STUDY_SECTIONS.join(', ')}. Found: ${sectionTitles.join(', ') || 'none'}.`,
-  );
-}
 ---
 
 <CaseStudyLayout

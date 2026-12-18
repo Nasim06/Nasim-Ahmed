@@ -1,6 +1,6 @@
 ---
-title: Reporting on customer calls, texts and emails
-summary: I built reporting tools for teams managing customer communications and introduced React into a live JavaScript and jQuery interface, one field type at a time.
+title: "Introducing React one field at a time"
+summary: "My first developer role took me from reporting on customer conversations in Java to introducing React into pages built with jQuery."
 context: Engage Hub Ltd
 role: Junior Developer
 year: '2023'
@@ -10,36 +10,21 @@ desktop:
   icon: folder-chat
 ---
 
-## Problem
+A customer might get a text about an appointment, call to change it and receive a
+confirmation by email. For the business, that’s one conversation spread across three
+channels. Engage Hub helped companies automate those exchanges using the systems they
+already had.
 
-A customer might receive a text, speak to someone on the phone and get a follow-up email.
-For the team managing those communications, each interaction is part of the same customer journey.
+The piece of work I’m proudest of from my two years there was building a reporting
+service for the teams managing those conversations. I worked with Java, JSP and
+PostgreSQL to give them a way to review calls, texts and emails to customers.
 
-Engage Hub connected the systems businesses already used to automate those communications.
-My biggest project there was improving what teams could see about the calls, texts and
-emails they sent to customers.
+Much of my day-to-day work was closer to the interface. I fixed bugs and added new
+field types to pages built with HTML, JavaScript and jQuery. That gave me a natural
+place to start introducing React. When a feature needed a new field, I could build
+just that field as a component. The rest of the page could stay as it was.
 
-## Approach
-
-I built an enhanced reporting service using Java, JavaServer Pages (JSP) and PostgreSQL.
-The reports gave teams a way to review activity across all three channels.
-
-Alongside the reporting work, I developed new features and fixed bugs in the existing
-interface. The pages used a mix of HTML, JavaScript and jQuery. When we needed a new
-field type, I built it as a React component that could run alongside the existing fields.
-
-## Trade-offs
-
-I chose a field type as the unit of migration. That kept each change small enough to
-make independently. A page could pick up a new React field while its other fields
-continued to work as before.
-
-The cost was maintaining both implementations. When investigating a bug, I had to
-establish which code handled the field and how it interacted with the rest of the page.
-I tested new features against their requirements before release.
-
-## Result
-
-Teams could review calls, texts and emails through the enhanced reports. On the
-front end, I used the same approach for existing field types, replacing them one by
-one while continuing to deliver new features.
+Once the new fields were working alongside the old ones, I started replacing existing
+fields the same way. For a while, fixing a bug meant knowing my way around both
+implementations. The upside was that we could ship a new feature without waiting
+for every other field on the page to move to React.
