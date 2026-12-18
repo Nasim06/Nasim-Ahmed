@@ -1,14 +1,15 @@
 ---
-title: A dependable data layer for a new case-management platform
-summary: Building the TypeScript and PostgreSQL foundations of Goss Interactive's new case-management product for UK public-sector organisations.
+title: Cutting test time and bringing automated tests to a legacy platform
+summary: At Goss Interactive, I led the move from Jest to Vitest on our new case management platform and used AI to help introduce automated testing across 600+ legacy endpoints.
 context: Goss Interactive
 role: Software Engineer
-year: '2025'
-stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Vitest']
+year: '2026'
+stack: ['TypeScript', 'Node.js', 'Vitest', 'Jest', 'Knex', 'PostgreSQL', 'SQL Server']
 outcomes:
-  - value: '80%+'
-    label: 'faster test runs (Jest to Vitest)'
-  # [PLACEHOLDER] Up to two more headline numbers.
+  - value: '~87%'
+    label: 'less time per full test run'
+  - value: '~14,000'
+    label: 'automated tests for legacy endpoints'
 order: 1
 desktop:
   icon: folder-gov
@@ -16,35 +17,36 @@ desktop:
 
 ## Problem
 
-Goss Interactive was building a new case-management product: software that public-sector teams use
-to track a case, such as a resident's request or an application, from first contact to resolution.
-Everything in the product depends on reading and writing that case data correctly.
+At Goss Interactive, we’re rebuilding the software UK councils use to manage residents’ requests.
+Councils still rely on the existing product, so we need to keep making changes to both versions.
 
-[PLACEHOLDER] What made this hard? For example: complex relationships between cases, people and
-documents; audit and data-retention requirements; several services sharing the same data; or a tight
-launch date. Give one concrete detail that shows the stakes.
+Each version had a different testing problem. On the new platform, running the full suite
+took about ten minutes. On the existing product, more than 600 endpoints had no automated tests.
 
 ## Approach
 
-I worked on the data layer in TypeScript on Node.js, backed by PostgreSQL.
+On the new platform, I work on the TypeScript data layer and APIs for cases, tasks and
+attachments. I use Knex to work across PostgreSQL and SQL Server, and Zod to validate
+requests. As the test suite grew, I took ownership of migrating it from Jest to Vitest.
 
-- [PLACEHOLDER] How you structured it (e.g. repositories, a query builder or ORM, migrations,
-  validation at the boundary) and why.
-- [PLACEHOLDER] How you made it trustworthy: transactions, constraints in the database, typed
-  results, test fixtures against a real Postgres instance.
-- Moved the test suite from Jest to Vitest, which cut test run time by over 80%.
-  [PLACEHOLDER] What prompted it, what the migration involved, and what faster feedback changed
-  for the team.
-- [PLACEHOLDER] How other developers use it, and what you did to make that easy.
+On the existing product, I own several endpoints and built an interface that calls them
+using AJAX. The opportunity to use AI to draft tests was what prompted me to tackle
+automated testing across the wider set of endpoints. I led that effort.
 
 ## Trade-offs
 
-[PLACEHOLDER] What you chose not to do and why. For example: raw SQL versus an ORM, strictness
-versus speed of delivery, or normalising the schema versus keeping queries simple. Say whether you'd
-make the same call again.
+For the new platform, switching frameworks meant adapting existing tests, including how
+they mocked dependencies and controlled timers. That was a one-off cost we could weigh
+against the time saved on every full run.
+
+For the legacy product, the harder question was what each test should expect. An AI tool
+can draft a test that accurately describes existing behaviour even when that behaviour
+is a bug. That’s a limitation of using the implementation itself as the specification.
 
 ## Result
 
-[PLACEHOLDER] Where the product stands now, what the data layer made possible for the rest of the
-team, and any numbers you can share (test coverage, query performance, bugs caught before release).
-End with one thing you learned.
+The new platform’s full suite went from **about 10 minutes to 80 seconds**. That saves
+roughly 8 minutes and 40 seconds each time a developer runs the whole suite.
+
+The separate legacy suite grew to **around 14,000 automated tests across more than 600
+endpoints**. The work also brought previously unnoticed bugs to light.

@@ -9,30 +9,34 @@ import SectionHeading from './SectionHeading.astro';
   <div class="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
     <div>
       <p class="text-xl leading-snug sm:text-2xl">
-        I use Claude and ChatGPT in my own projects. Before I hand a task to an agent, I decide how
-        to check its work.
+        My test for good project documentation is simple. Can I start a fresh chat and pick up
+        exactly where I left off?
       </p>
       <dl class="mt-8 space-y-5">
         <div>
-          <dt class="font-bold">Give each task a clear finish line</dt>
+          <dt class="font-bold">Handing work between sessions</dt>
           <dd class="text-ink-muted">
-            For Doubloons, I wrote a one-page guide that pointed Codex to the relevant design
-            decisions and tests. Each task had acceptance criteria, so a fresh session could pick up
-            where the last one stopped.
+            I use ChatGPT and Claude for game development. On Doubloons, I started by giving Codex
+            one task per chat. Later, I could delegate a whole gameplay change, including 40 physics
+            checks for a single adjustment to the whirlpools.
           </dd>
         </div>
         <div>
-          <dt class="font-bold">Check the work inside the tools</dt>
+          <dt class="font-bold">Working in Unity and Blender</dt>
           <dd class="text-ink-muted">
-            I connected Codex to Unity and Blender through MCP. I had it run quick compile checks
-            first, then test in the editor and save screenshots for review.
+            I use Coplay’s MCP server to let agents work directly in the Unity editor. For 3D
+            models, I use Blender through MCP or ask an agent to write a Python script I can run
+            without opening Blender’s interface.
           </dd>
         </div>
         <div>
-          <dt class="font-bold">Decide what needs a human</dt>
+          <dt class="font-bold">Reviewing the result</dt>
           <dd class="text-ink-muted">
-            An agent could check that a ship turned when I pressed a key. I playtested the game to
-            judge whether the turn felt right and how much momentum the ship should carry.
+            I review the code myself. In my 3D restaurant game, I also gave five agents different
+            cooking sequences to inspect. All five flagged the same problem with the knife’s shadow.
+            <a href="/work/3d-kitchen" class="mt-2 block font-semibold text-accent underline">
+              Read the kitchen review case study &rarr;
+            </a>
           </dd>
         </div>
       </dl>
@@ -48,13 +52,25 @@ import SectionHeading from './SectionHeading.astro';
       <figcaption class="mt-4">
         <p class="label text-accent">Doubloons · Kraken · Revision 05</p>
         <p class="mt-2">
-          I gave a second agent a written rubric and asked it to score the renders. Earlier versions
-          scored 6 and 7 out of 10. The fifth revision met my 8/10 threshold.
+          A second agent inspected the Kraken in Unity against a written rubric. This revision
+          scored 8/10. I later accepted a version with longer arms.
         </p>
         <a href="/work/doubloons" class="mt-4 inline-block font-semibold text-accent underline">
-          Read the Doubloons case study →
+          See how the workflow evolved →
         </a>
       </figcaption>
     </figure>
+  </div>
+  <div class="mt-8 grid items-center gap-4 border-t border-rule pt-6 md:grid-cols-[1fr_auto] md:gap-12">
+    <div>
+      <h3 class="font-display text-xl font-bold">AI-assisted testing at Goss</h3>
+      <p class="mt-2 max-w-prose text-ink-muted">
+        I led the introduction of automated testing across more than 600 legacy API endpoints. We
+        used AI to help write around 14,000 tests.
+      </p>
+    </div>
+    <a href="/work/case-management-data-layer" class="font-semibold text-accent underline">
+      Read the testing case study &rarr;
+    </a>
   </div>
 </section>

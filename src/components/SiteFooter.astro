@@ -39,15 +39,17 @@ const links = [
             </a>
           </li>
         ))}
-        <li>
-          <a
-            href={site.links.cv}
-            data-astro-prefetch="false"
-            class="flex min-h-12 items-center justify-between hover:text-accent"
-          >
-            CV <span class="label text-ink-muted">PDF</span>
-          </a>
-        </li>
+        {site.links.cv && (
+          <li>
+            <a
+              href={site.links.cv}
+              data-astro-prefetch="false"
+              class="flex min-h-12 items-center justify-between hover:text-accent"
+            >
+              CV <span class="label text-ink-muted">PDF</span>
+            </a>
+          </li>
+        )}
       </ul>
     </nav>
   </div>

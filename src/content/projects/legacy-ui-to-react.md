@@ -1,11 +1,10 @@
 ---
-title: Moving a legacy jQuery interface to React without stopping the product
-summary: Leading Engage Hub's move from vanilla JavaScript and jQuery to React, one component at a time, while keeping the existing UI running.
+title: Reporting on customer calls, texts and emails
+summary: I built reporting tools for teams managing customer communications and introduced React into a live JavaScript and jQuery interface, one field type at a time.
 context: Engage Hub Ltd
-role: Junior Developer, migration lead
+role: Junior Developer
 year: '2023'
-stack: ['React', 'JavaScript', 'jQuery', 'Java', 'JSP']
-# [PLACEHOLDER] Add headline numbers if you have them, e.g. components migrated.
+stack: ['Java', 'JSP', 'PostgreSQL', 'React', 'JavaScript', 'jQuery']
 order: 2
 desktop:
   icon: folder-chat
@@ -13,32 +12,34 @@ desktop:
 
 ## Problem
 
-Engage Hub's customer-journey automation platform had a front end built on Java Server Pages,
-vanilla JavaScript and jQuery. [PLACEHOLDER] What did that cost the team? For example: duplicated
-code, bugs from shared global state, slow feature work, or difficulty hiring.
+A customer might receive a text, speak to someone on the phone and get a follow-up email.
+For the team managing those communications, each interaction is part of the same customer journey.
 
-A full rewrite wasn't an option. Customers were using the product every day, so any change had to
-happen alongside the existing UI.
+Engage Hub connected the systems businesses already used to automate those communications.
+My biggest project there was improving what teams could see about the calls, texts and
+emails they sent to customers.
 
 ## Approach
 
-I led the transition of legacy UI elements to React, while continuing to maintain the components
-that were still in vanilla JavaScript and jQuery.
+I built an enhanced reporting service using Java, JavaServer Pages (JSP) and PostgreSQL.
+The reports gave teams a way to review activity across all three channels.
 
-- [PLACEHOLDER] How React was introduced into JSP pages (e.g. mounting components into existing
-  pages, sharing state or events between old and new code).
-- [PLACEHOLDER] How you chose what to migrate first, and why.
-- [PLACEHOLDER] How you tested each migrated piece before it shipped. You were also involved in
-  feature testing, so mention that here.
+Alongside the reporting work, I developed new features and fixed bugs in the existing
+interface. The pages used a mix of HTML, JavaScript and jQuery. When we needed a new
+field type, I built it as a React component that could run alongside the existing fields.
 
 ## Trade-offs
 
-[PLACEHOLDER] Running two UI approaches side by side is a compromise. What did it cost (bundle size,
-inconsistency, duplicate logic), and why was it still better than a rewrite? What would you do
-differently now?
+I chose a field type as the unit of migration. That kept each change small enough to
+make independently. A page could pick up a new React field while its other fields
+continued to work as before.
+
+The cost was maintaining both implementations. When investigating a bug, I had to
+establish which code handled the field and how it interacted with the rest of the page.
+I tested new features against their requirements before release.
 
 ## Result
 
-[PLACEHOLDER] How much of the UI moved to React by the time you left, what got easier for the team,
-and any feedback or numbers. End with one thing you learned about leading a change as a junior
-developer.
+Teams could review calls, texts and emails through the enhanced reports. On the
+front end, I used the same approach for existing field types, replacing them one by
+one while continuing to deliver new features.
