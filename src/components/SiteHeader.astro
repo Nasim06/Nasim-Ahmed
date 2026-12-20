@@ -1,38 +1,72 @@
 ---
 import { site } from '@/data/site';
-
-const isHome = Astro.url.pathname === '/';
-// On case-study pages, section links point back to the homepage anchors.
-const base = isHome ? '' : '/';
-
+const base = Astro.url.pathname === '/' ? '' : '/';
 const nav = [
-  { href: `${base}#work`, label: 'Work' },
-  { href: `${base}#ai`, label: 'AI workflow' },
-  { href: `${base}#experience`, label: 'Experience' },
-  { href: `${base}#contact`, label: 'Contact' },
+  ['work', 'Work'],
+  ['ai', 'AI workflow'],
+  ['experience', 'Experience'],
+  ['contact', 'Contact'],
 ];
 ---
 
-<header class="container-page flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between py-5">
-  <a
-    href="/"
-    class="accent-dot font-display text-lg font-bold tracking-tight hover:text-accent"
-    aria-current={isHome ? 'page' : undefined}
-  >
-    {site.name}
-  </a>
-  <nav aria-label="Primary">
-    <ul class="flex flex-wrap sm:gap-2">
-      {nav.map((item) => (
-        <li>
-          <a
-            href={item.href}
-            class="label inline-flex min-h-11 items-center px-1.5 hover:text-accent sm:px-3"
-          >
-            {item.label}
-          </a>
-        </li>
+<header class="container-page">
+  <div class="mast">
+    <a
+      href="/"
+      aria-current={!base ? 'page' : undefined}
+      class="accent-dot font-display font-extrabold tracking-tight"
+    >
+      {site.name}
+    </a>
+    <nav aria-label="Primary">
+      {nav.map(([id, label]) => (
+        <a href={base + '#' + id}>
+          {label}
+          {id === 'contact' && <span aria-hidden="true">↗</span>}
+        </a>
       ))}
-    </ul>
-  </nav>
+    </nav>
+  </div>
 </header>
+<style>
+  .mast,
+  nav,
+  nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mast {
+    border-bottom: 1.5px solid;
+    padding: 14px 0;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+  }
+  nav {
+    gap: clamp(14px, 3vw, 46px);
+    font-size: 1.06rem;
+    font-weight: 500;
+  }
+  nav a {
+    min-height: 44px;
+    gap: 5px;
+  }
+  a:hover,
+  nav a:last-child {
+    color: var(--color-accent);
+  }
+  nav a:last-child {
+    font-weight: 600;
+  }
+  @media (max-width: 650px) {
+    .mast {
+      flex-direction: column;
+      align-items: start;
+      padding: 12px 0 0;
+    }
+    nav {
+      width: 100%;
+      font-size: clamp(0.81rem, 3.6vw, 1rem);
+      gap: 4px;
+    }
+  }
+</style>

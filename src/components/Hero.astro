@@ -1,52 +1,242 @@
 ---
 import { site } from '@/data/site';
-import AvailabilityBadge from './AvailabilityBadge.astro';
-import ButtonLink from './ButtonLink.astro';
 ---
 
-<section aria-labelledby="hero-title" class="container-page pt-10 pb-20 sm:pt-16 sm:pb-28">
-  <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
-    {site.openToWork && <AvailabilityBadge label={site.availability} />}
-    <p class="label text-ink-muted">
-      {site.role} · {site.location}
-    </p>
+<section aria-labelledby="hero-title" class="container-page">
+  <div class="hero">
+    <div>
+      <div class="label flex items-center gap-3">
+        {site.openToWork && (
+          <>
+            <span class="size-3 rounded-full bg-accent"></span>Open to work{' '}
+            <span aria-hidden="true">/</span>
+          </>
+        )}
+        {site.location}
+      </div>
+      <h1 id="hero-title" class="accent-dot font-extrabold">
+        Nasim <br />
+        Ahmed
+      </h1>
+      <h2 class="font-bold tracking-tight">{site.role}</h2>
+      <p class="intro">
+        I build software for UK councils and design AI workflows for game development.
+      </p>
+      <div class="mt-7 flex items-center gap-6 font-semibold">
+        <a class="explore" href="#work">
+          Explore work <span aria-hidden="true">↓</span>
+        </a>
+        <a
+          class="text-accent underline underline-offset-4"
+          href={site.links.cv || site.links.github}
+        >
+          {site.links.cv ? 'View CV' : 'GitHub'} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    <figure>
+      <div id="stage">
+        <img
+          src="/media/doubloons.webp"
+          alt="A miniature sailing ship beside a palm island on a slice of ocean"
+          width="1200"
+          height="960"
+          fetchpriority="high"
+        />
+      </div>
+      <figcaption class="label flex items-center justify-center gap-4 text-accent">
+        <a href="/work/doubloons">Doubloons ↗</a>
+        <span class="hint">/ &nbsp; Drag to rotate</span>
+        <button aria-label="Rotate left" data-turn="-1">
+          ←
+        </button>
+        <button aria-label="Rotate right" data-turn="1">
+          →
+        </button>
+      </figcaption>
+    </figure>
   </div>
-
-  <h1 id="hero-title" class="accent-dot mt-8 text-display font-extrabold sm:mt-10">
-    {site.name}
-  </h1>
-
-  <p class="mt-6 max-w-[34ch] text-xl leading-snug sm:mt-8 sm:text-2xl md:text-3xl">{site.pitch}</p>
-
-  {site.now && (
-    <p class="mt-6 max-w-prose text-ink-muted">
-      <span class="label mr-2 text-accent">Next</span>
-      <span class="text-ink-muted">{site.now}</span>
-    </p>
-  )}
-
-  <ul class="mt-10 flex flex-wrap gap-3" aria-label="Quick links">
-    <li>
-      <ButtonLink href="#work" variant="primary">
-        See selected work <span aria-hidden="true">↓</span>
-      </ButtonLink>
-    </li>
-    {site.links.cv && (
-      <li>
-        <ButtonLink href={site.links.cv} data-astro-prefetch="false">
-          Download CV <span class="sr-only">(PDF)</span>
-        </ButtonLink>
-      </li>
-    )}
-    <li>
-      <ButtonLink href={site.links.github} rel="me">
-        GitHub
-      </ButtonLink>
-    </li>
-    <li>
-      <ButtonLink href={site.links.linkedin} rel="me">
-        LinkedIn
-      </ButtonLink>
-    </li>
-  </ul>
+  <dl class="stats">
+    {[
+      [4, ' years', 'Building SaaS products'],
+      [87, '%', 'Less time per test run'],
+      [14000, '', 'AI-assisted tests'],
+    ].map(([n, s, label]) => (
+      <div>
+        <dt class="label">{label}</dt>
+        <dd>
+          <span data-count={n}>{n.toLocaleString('en-GB')}</span>
+          {s}
+        </dd>
+      </div>
+    ))}
+  </dl>
 </section>
+<script>
+  const stage = document.querySelector<HTMLElement>('#stage')!;
+  if (window.WebGL2RenderingContext)
+    import('../lib/seascape')
+      .then((m) => m.mount(stage))
+      .catch(() => stage.parentElement?.classList.remove('interactive'));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const numbers = document.querySelectorAll<HTMLElement>('[data-count]');
+      const start = performance.now();
+      function tick(now: number) {
+        const t = Math.min(1, (now - start) / 850);
+        for (const n of numbers)
+          n.textContent = Math.round(Number(n.dataset.count) * (1 - (1 - t) ** 3)).toLocaleString(
+            'en-GB',
+          );
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+    observer.observe(document.querySelector('.stats')!);
+  }
+</script>
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    align-items: center;
+    padding: clamp(24px, 3vw, 52px) 0 2rem;
+  }
+  h1 {
+    font-size: clamp(4rem, 10.6vw, 9.4rem);
+    line-height: 0.9;
+    letter-spacing: -0.052em;
+    margin: 0.23em 0 0.2em -0.045em;
+  }
+  h2 {
+    font-size: clamp(1.4rem, 2.45vw, 2.2rem);
+    line-height: 1.1;
+  }
+  .intro {
+    font-size: clamp(1.1rem, 1.8vw, 1.53rem);
+    line-height: 1.32;
+    max-width: 32ch;
+    margin-top: 1rem;
+  }
+  .explore {
+    background: var(--color-accent);
+    color: white;
+    border-radius: 4px;
+    padding: 12px 21px;
+  }
+  .explore:hover {
+    background: var(--color-ink);
+  }
+  #stage {
+    filter: drop-shadow(0 14px 9px #11253322);
+    position: relative;
+    aspect-ratio: 5/4;
+    isolation: isolate;
+  }
+  #stage img,
+  #stage :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #stage :global(canvas) {
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  #stage :global(canvas:active) {
+    cursor: grabbing;
+  }
+  figcaption {
+    min-height: 44px;
+  }
+  button,
+  .hint {
+    display: none;
+  }
+  .interactive button,
+  .interactive .hint {
+    display: block;
+  }
+  button {
+    font: 1.55rem/1 var(--font-plex-sans);
+    color: var(--color-ink);
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+  }
+  button:hover {
+    background: var(--color-accent-soft);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-block: 1.5px solid;
+    padding: 1.6rem 0;
+  }
+  .stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: end;
+    gap: 10px;
+  }
+  .stats > div + div {
+    padding-left: 5vw;
+    border-left: 1px solid;
+  }
+  dd {
+    font: 800 clamp(2.2rem, 5.5vw, 5rem)/1 var(--font-bricolage);
+    letter-spacing: -0.055em;
+  }
+  dd span {
+    margin-right: 0.035em;
+    color: var(--color-accent);
+  }
+  @media (max-width: 800px) {
+    .hero {
+      grid-template-columns: 100%;
+      padding-top: 2rem;
+      padding-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(4rem, 17vw, 6rem);
+    }
+    br {
+      display: block;
+    }
+    .intro {
+      max-width: 40ch;
+    }
+    .stats {
+      padding: 18px 0;
+    }
+    .stats > div + div {
+      padding-left: 3vw;
+    }
+    .stats > div {
+      justify-content: start;
+    }
+    dd {
+      font-size: clamp(1.45rem, 6.8vw, 3rem);
+    }
+    dt {
+      font-size: 0.63rem;
+      letter-spacing: 0.035em;
+      max-width: 14ch;
+    }
+    figure {
+      width: 100%;
+      max-width: 520px;
+      margin: 12px auto 0;
+    }
+    figcaption {
+      gap: 6px;
+      font-size: 0.65rem;
+    }
+    button {
+      width: 36px;
+    }
+  }
+</style>

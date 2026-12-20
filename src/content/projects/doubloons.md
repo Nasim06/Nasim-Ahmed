@@ -14,7 +14,7 @@ outcomes:
     label: 'independent visual review of Kraken revision five'
 cover: ../../assets/projects/doubloons/island-skirmish.png
 coverAlt: "Gameplay screenshot: the player's blue-trimmed pirate ship is surrounded by four red navy ships beside a rocky palm-tree island, with gold doubloons and a treasure chest floating on turquoise water."
-order: 3
+order: 2
 desktop:
   icon: folder-game
 ---

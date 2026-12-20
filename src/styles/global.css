@@ -16,7 +16,7 @@
   --color-ink-muted: #4f4f4a;
   --color-rule: #d4d4cc;
   /* Electric blue: 6.9:1 on paper, 7.6:1 with white text. */
-  --color-accent: #1f3be0;
+  --color-accent: #1838df;
   --color-accent-ink: #ffffff;
   --color-accent-soft: #e3e7fc;
 
@@ -96,7 +96,7 @@
   }
 
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10;
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-9 lg:px-[5vw];
   }
 }
 

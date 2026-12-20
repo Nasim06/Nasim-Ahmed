@@ -5,8 +5,9 @@ context: Personal project
 role: Developer and game designer
 year: '2026'
 stack: ['Unity', 'C#', 'Blender', 'Python', 'Claude']
-order: 4
-featured: false
+order: 3
+cover: ../../assets/projects/kitchen/street.png
+coverAlt: A sunlit street outside the restaurant, lined with colourful shopfronts and bunting.
 ---
 
 In my first-person restaurant game, the player does the prep by hand. I recorded

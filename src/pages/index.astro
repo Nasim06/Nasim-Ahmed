@@ -8,7 +8,7 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCertifications, getExperience, getFeaturedProjects } from '@/lib/content';
 
-const projects = await getFeaturedProjects(3);
+const projects = await getFeaturedProjects(4);
 const work = await getExperience('work');
 const education = await getExperience('education');
 const certifications = await getCertifications();
@@ -18,10 +18,12 @@ const certifications = await getCertifications();
   <Hero />
 
   <section aria-labelledby="work" class="container-page scroll-mt-4">
-    <SectionHeading id="work" index="01" title="Selected work" />
-    <div>
-      {projects.map((project, index) => (
-        <ProjectCard project={project} index={index} />
+    <h2 id="work" class="py-8 text-5xl sm:text-6xl font-extrabold tracking-tight">
+      Selected work
+    </h2>
+    <div class="grid gap-x-8 gap-y-10 md:grid-cols-2">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
       ))}
     </div>
   </section>

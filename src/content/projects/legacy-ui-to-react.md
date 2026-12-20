@@ -5,7 +5,7 @@ context: Engage Hub Ltd
 role: Junior Developer
 year: '2023'
 stack: ['Java', 'JSP', 'PostgreSQL', 'React', 'JavaScript', 'jQuery']
-order: 2
+order: 4
 desktop:
   icon: folder-chat
 ---

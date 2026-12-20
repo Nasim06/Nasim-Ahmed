@@ -17,40 +17,29 @@ const sections = headings.filter((h) => h.depth === 2);
 
 const showContents = sections.length >= 3;
 const hasSidebar = showContents || outcomes.length > 0;
-
-const meta = [
-  { label: 'Role', value: role },
-  { label: 'Context', value: context },
-  { label: 'Year', value: year },
-];
 ---
 
 <BaseLayout title={title} description={summary} type="article">
   <article>
     <header class="container-page pt-8 pb-12 sm:pt-12 sm:pb-16">
-      <a href="/#work" class="label inline-flex min-h-11 items-center gap-2 hover:text-accent">
-        <span aria-hidden="true">←</span> All work
-      </a>
-      <p class="label mt-8 text-ink-muted">
-        Case study · {context} · {year}
-      </p>
-      <h1 class="mt-4 max-w-[20ch] text-5xl leading-[0.95] font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
-        {title}
-      </h1>
-      <p class="mt-6 max-w-[48ch] text-xl leading-snug sm:text-2xl">{summary}</p>
-
-      <dl class="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-t-2 border-ink pt-6 md:grid-cols-4">
-        {meta.map((item) => (
-          <div>
-            <dt class="label text-ink-muted">{item.label}</dt>
-            <dd class="mt-1.5">{item.value}</dd>
-          </div>
-        ))}
-        <div class="col-span-2 md:col-span-1">
-          <dt class="label text-ink-muted">Stack</dt>
-          <dd class="mt-1.5">{stack.join(', ')}</dd>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <a href="/#work" class="font-semibold text-accent">
+          ← All work
+        </a>
+        <p class="label">
+          {context} / {year}
+        </p>
+      </div>
+      <div class="mt-9 grid items-center gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <h1 class="accent-dot text-5xl font-extrabold tracking-tight leading-[.98] sm:text-6xl xl:text-7xl">
+          {title}
+        </h1>
+        <div class="lg:border-l lg:pl-8">
+          <p class="text-xl leading-snug sm:text-2xl">{summary}</p>
+          <p class="label mt-5">{role}</p>
+          <p class="label mt-2 text-ink-muted">{stack.join(' / ')}</p>
         </div>
-      </dl>
+      </div>
 
       {(links.live || links.repo) && (
         <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
@@ -79,7 +68,7 @@ const meta = [
           sizes="(min-width: 72rem) 72rem, 100vw"
           loading="eager"
           fetchpriority="high"
-          class="mt-12 h-auto w-full rounded-sm"
+          class="mt-10 w-full object-cover aspect-[16/10] sm:aspect-[2.3]"
         />
       )}
     </header>
