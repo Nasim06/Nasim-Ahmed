@@ -9,7 +9,7 @@ const pi = Math.PI,
 export async function mount(stage: HTMLElement) {
   const loader = new GLTFLoader();
   const [ship, palm] = await Promise.all(
-    ['/media/ship.glb', '/media/palm.glb'].map(async (url) => {
+    ['/media/ship.glb?v=2', '/media/palm.glb'].map(async (url) => {
       const { scene } = await loader.loadAsync(url);
       scene.traverse((o) => {
         if (o instanceof T.Mesh) {
@@ -168,11 +168,6 @@ export async function mount(stage: HTMLElement) {
       z = 0.45 + rand() * 0.45;
     rod(island, 0xffaf13, [x, 0.31, z], [x, 0.41 + rand() * 0.2, z], 0.115);
   }
-  for (let i = 0; i < 55; i++) {
-    const x = rand() * 3.4 - 1.78,
-      z = (i % 2 ? -1 : 1) * (0.69 + rand() * 0.2) * Math.min(1, (x + 1.85) * 1.65);
-    rock(boat, 0xebfffb, x, 0.032, z, 0.12 + rand() * 0.13, 0.025 + rand() * 0.045, 0.07);
-  }
   const flag = (ship.getObjectByName('PirateFlag') as T.Mesh).geometry.attributes.position;
   const rest = flag.clone();
   boat.position.set(-1.32, 0, 0.58);
@@ -205,7 +200,6 @@ export async function mount(stage: HTMLElement) {
       ),
     );
   }
-  batch(boat);
   ship.rotation.y = pi / 2;
   ship.scale.setScalar(0.57);
   boat.add(ship);
@@ -220,10 +214,15 @@ export async function mount(stage: HTMLElement) {
   batch(sides);
   const foam = new T.Group();
   world.add(foam);
+  // Keep surface highlights clear of the hull as the ship rocks.
+  const point = new T.Vector3();
   for (let i = 0; i < 145; i++) {
     const x = rand() * 6 - 3,
-      z = rand() * 6 - 3;
-    rock(foam, 0xc5fffb, x, 0.042, z, 0.03 + rand() * 0.105, 0.014, 0.022);
+      z = rand() * 6 - 3,
+      width = 0.03 + rand() * 0.105;
+    boat.worldToLocal(point.set(x, 0, z));
+    if (Math.abs(point.x) < 2.1 && Math.abs(point.z) < 0.95) continue;
+    rock(foam, 0xc5fffb, x, 0.042, z, width, 0.014, 0.022);
   }
   batch(foam);
   renderer.shadowMap.enabled = true;
@@ -262,8 +261,10 @@ export async function mount(stage: HTMLElement) {
     boat.position.y = 0.045 * Math.sin(time * 1.8);
     boat.rotation.x = 0.04 * Math.cos(time * 1.4);
     boat.rotation.z = 0.03 * Math.sin(time * 1.8);
+    // Cloth and skull share vertical cuts in ship.glb. Offset each column
+    // together, keeping the edge at the mast fixed.
     for (let i = 0; i < flag.count; i++) {
-      const x = rest.getX(i);
+      const x = rest.getX(i) - 0.12;
       flag.setZ(i, rest.getZ(i) + 0.12 * x * Math.sin(x * 6 - time * 4));
     }
     flag.needsUpdate = true;
